@@ -1,22 +1,25 @@
-<div
-  class="container-fluid"
->
+<div class="container-fluid">
   <div class="row">
     <div class="col-12">
-        <h1>
-          {{ title() }}
-        </h1>
+      <h1>
+        {{ title() }}
+      </h1>
     </div>
   </div>
   <div class="row">
-    <div class="col-12 col-lg-9 bg-warning">
-      nav
+    <div class="col-12 col-lg-3">
+      <div class="list-group">
+        <a href="#" class="list-group-item list-group-item-action active">
+          Home
+        </a>
+        <a href="#" class="list-group-item list-group-item-action">
+          Coming soon...
+        </a>
+      </div>
     </div>
-    <div
-      class="col-12 col-lg-3 bg-success"
-    >
-      details
-      <router-outlet/>
+    <div class="col-12 col-lg-9">
+      Home
+      <router-outlet />
     </div>
   </div>
 </div>
