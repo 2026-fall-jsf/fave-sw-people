@@ -19,18 +19,26 @@
     class="row"
   >
     <div 
-    class="col-12 col-lg-3 bg-warning"
-    style="height: 200px"
+    class="col-12 col-lg-3"
     >
-      nav
+      
+      <div class="list-group">
+        <a href="#" class="list-group-item list-group-item-action active" aria-current="true">
+          The current link item
+        </a>
+        <a href="#" class="list-group-item list-group-item-action">A second link item</a>
+        <a href="#" class="list-group-item list-group-item-action">A third link item</a>
+        <a href="#" class="list-group-item list-group-item-action">A fourth link item</a>
+        <a href="#" class="list-group-item list-group-item-action disabled" aria-disabled="true">A disabled link item</a>
+      </div>
+
     </div>
 
     <div 
-    class="col-12 col-lg-9 bg-success"
-    style="height: 640px"
+    class="col-12 col-lg-9"
     >
 
-    details
+    Home
     <router-outlet />
     </div>
   </div>
