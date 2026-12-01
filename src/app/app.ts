@@ -8,5 +8,5 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('Fave SW People');
+  protected readonly title = signal('Favorite Star Wars Human Characters');
 }
