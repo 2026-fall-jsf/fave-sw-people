@@ -6,6 +6,14 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <script>
+    const colorScheme = window.matchMedia('(prefers-color-scheme: dark)');
+    const setTheme = () => {
+      document.documentElement.setAttribute('data-bs-theme', colorScheme.matches ? 'dark' : 'light');
+    };
+    setTheme();
+    colorScheme.addEventListener('change', setTheme);
+  </script>
 </head>
 <body>
   <app-root></app-root>
