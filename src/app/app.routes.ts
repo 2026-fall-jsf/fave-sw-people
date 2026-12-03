@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
 import { Home } from './home/home';
-import { KdemottFaves } from './kdemott-faves/kdemott-faves';
-import { JebashelFaves } from './jebashel-faves/jebashel-faves';
+import { TsteeleFaves } from './tsteele-faves/tsteele-faves';
 
 export const routes: Routes = [
     {
@@ -16,4 +15,8 @@ export const routes: Routes = [
         path: 'jebashel',
         component: JebashelFaves,
     },
+    {
+      path: 'tsteele',
+      component: TsteeleFaves,
+    },  
 ];
