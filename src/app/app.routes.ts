@@ -5,6 +5,7 @@ import { EleeFaves } from './elee-faves/elee-faves';
 import { TsteeleFaves } from './tsteele-faves/tsteele-faves';
 import { KdemottFaves } from './tsteele-faves/tsteele-faves';
 import { JebashelFaves } from './tsteele-faves/tsteele-faves';
+import { EgaritaluisFaves } from './tsteele-faves/tsteele-faves';
 
 export const routes: Routes = [
     {
@@ -30,4 +31,8 @@ export const routes: Routes = [
       path: 'tsteele',
       component: TsteeleFaves,
     },  
+    {
+        path: 'egarita',
+        component: EgaritaluisFaves,
+    },      
 ];
