@@ -1,42 +1,31 @@
-<div
-  class="container-fluid"
->
-  <div 
-    class="row"
-  >
-    <div 
-      class="col-12"
-    >
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
       <h1>
         {{ title() }}
       </h1>
     </div>
   </div>
-  <div 
-    class="row"
-  >
-    <div 
-      class="col-12 col-lg-3"
-    >
+  <div class="row">
+    <div class="col-12 col-lg-3">
       <div class="list-group">
         <a 
-          href="#" 
-          class="list-group-item list-group-item-action active" 
+          routerLink="" 
+          class="list-group-item list-group-item-action"
+          /* [class.active]="0" */
         >
           Home
         </a>
         <a 
-          href="#" 
+          routerLink="/tsteele" 
           class="list-group-item list-group-item-action"
-        >
-          Coming Soon : - )
+          /* [class.active]="1" */
+        > 
+          Tom's Faves
         </a>
       </div>
     </div>
-    <div 
-      class="col-12 col-lg-9"
-    >
-      Home
+    <div class="col-12 col-lg-9">
       <router-outlet />
     </div>
   </div>
