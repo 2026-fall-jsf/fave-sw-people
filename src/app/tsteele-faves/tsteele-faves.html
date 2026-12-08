@@ -1,5 +1,21 @@
 <ul class="list-group">
     <li class="list-group-item list-group-item-secondary text-black-50">
-        Tom's Faves
+        <!-- Tom's Faves (Count: {{ swPeople().length }}) -->
+        Tom's Faves (Selected: {{ selectedSwPeople().length }})
     </li>
+    @for (person of swPeople(); track person) {
+        <li
+            class="list-group-item"
+        >
+            <label>
+                <input 
+                    type="checkbox"
+                    class="form-check-input me-1"
+                    [checked]="person.checked"
+                    (change)="toggleChecked(person)"
+                />
+                {{ person.name }}
+            </label>
+        </li>
+    }
 </ul>
