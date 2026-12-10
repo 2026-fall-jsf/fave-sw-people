@@ -15,7 +15,7 @@ export class TsteeleFaves implements OnInit {
   protected readonly selectedSwPeople = computed(() => this.swPeople().filter((x) => x.checked));
 
   protected readonly selectedSwPeopleAvgHeight = computed(() => {
-    const selectedWithHeight = this.selectedSwPeople().filter((x) => !isNaN(x.height));
+    const selectedWithHeight = this.selectedSwPeople().filter((x) => !isNaN(x.height ?? 0));
 
     const totalOfAllSelectedHeights = selectedWithHeight.reduce(
       (acc, x) => acc + Number(x.height),
