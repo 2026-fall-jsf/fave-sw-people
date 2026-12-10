@@ -40,7 +40,7 @@ export class EleeFaves implements OnInit {
     )
   )
   protected readonly postFaves = async () => 
-  await this.swPeopleSvc.postFavesErikTeams({
+  await this.swPeopleSvc.postFavesToMsTeams({
       name: "Erik",
       faves: this.selectedSwPeople()
       .map((x) => x.name)
