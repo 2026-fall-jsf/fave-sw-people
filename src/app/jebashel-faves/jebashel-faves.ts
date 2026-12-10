@@ -39,4 +39,35 @@ export class JebashelFaves implements OnInit {
       )
     )
   );
+  
+  protected readonly postFaves = async () => {
+    await this.swPeopleSvc.postFavesToMsTeams(
+      {
+        // first lets pot the faves to ms teams
+        name: "Jesse",
+        faves: this.selectedSwPeople()
+          .map(
+            x => x.name,
+          )
+          .join(
+            ", "
+          ),
+      }
+    );
+
+    // then clear the selected faves
+    this.clearSelected();
+  };
+
+  protected readonly clearSelected = () => this.swPeople.set(
+    this.swPeople().map(
+      x => (
+        {
+          ...x,
+          checked: false,
+        }
+      )
+    )
+  )
+
 }
