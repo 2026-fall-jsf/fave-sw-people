@@ -36,4 +36,29 @@ export class KdemottFaves implements OnInit {
       )
     )
   );
+
+  protected readonly postFaves = async () => await this.swPeopleSvc.postFavesToMsTeams(
+    {
+      name: "Kenzie",
+      faves: this.selectedSwPeople()
+        .map(
+          x => x.name,
+        )
+        .join(
+          ", "
+        )
+      ,
+    }
+  );
+
+  protected readonly clearSelected = () => this.swPeople.set(
+    this.swPeople().map(
+      x => (
+        {
+          ...x,
+          checked: false,
+        }
+      )
+    )
+  )
 };
