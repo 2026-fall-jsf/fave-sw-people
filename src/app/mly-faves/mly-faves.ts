@@ -26,4 +26,27 @@ export class MlyFaves implements OnInit {
         checked: p.name === x.name ? !x.checked : x.checked,
       })),
     );
+
+protected readonly postFaves = async () => {
+  await this.swPeopleSvc.postFavesToMsTeams({
+    name: "Maipa",
+    faves: this.selectedSwPeople()
+      .map((x) => x.name)
+      .join(", "),
+  });
+
+  this.clearSelected();
+};
+
+
+    protected readonly clearSelected = () => this.swPeople.set(
+        this.swPeople().map(
+            x => (
+                {
+                    ...x,
+                    checked: false
+                }
+            )
+        )
+    );
 }
