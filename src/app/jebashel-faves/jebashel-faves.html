@@ -15,6 +15,9 @@
         >
             Clear
         </button>
+        <span>
+            AVG height: {{ selectedSwPeopleAvgHeight() }}cm <s class="ms-3">*</s> only includes people with a height
+        </span>
     </li>
     @for (person of swPeople(); track person) {
         <li

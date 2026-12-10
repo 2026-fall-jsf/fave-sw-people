@@ -19,6 +19,25 @@ export class JebashelFaves implements OnInit {
     )
   );
 
+  protected readonly selectedSwPeopleAvgHeight = computed(
+    () => {
+      const selectedWithHeight = this.selectedSwPeople().filter(
+        (x) => !isNaN(x.height ?? 0)
+      );
+
+      const totalOfAllSelectedHeights = selectedWithHeight.reduce(
+        (acc, x) => acc + Number(x.height),
+        0
+      );
+
+      return this.selectedSwPeople().length > 0
+        ? (
+          (totalOfAllSelectedHeights / selectedWithHeight.length).toFixed(2)
+        )
+        : "0.00";
+    }
+  );
+
   async ngOnInit() {
     
     this.swPeople.set(
@@ -32,6 +51,7 @@ export class JebashelFaves implements OnInit {
       x => (
         {
           name: x.name,
+          height: x.height,
           checked: p.name === x.name
             ? !x.checked
             : x.checked,

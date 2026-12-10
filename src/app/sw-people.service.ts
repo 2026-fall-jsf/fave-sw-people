@@ -5,6 +5,7 @@ import { firstValueFrom, map, tap } from 'rxjs';
 
 export type SwPerson = {
     name: string;
+    height?: number;
     checked: boolean;
 };
 
@@ -27,7 +28,12 @@ export class SwPeopleService {
         ),
         map(
             (x: any) => x.map(
-                (y: any) => y.name
+                (y: any) => (
+                  {
+                    name: y.name,
+                    height: y.height
+                  }
+                )
             )
         ),
         tap(
@@ -35,7 +41,7 @@ export class SwPeopleService {
         ),
         map(
             (x: any) => x.sort(
-                (a: any, b: any) => a.localeCompare(b)
+                (a: any, b: any) => a.name.localeCompare(b.name)
             )
         ),
         tap(
@@ -45,7 +51,8 @@ export class SwPeopleService {
             (x: any) => x.map(
                 (y: any) => (
                     {
-                        name: y,
+                        name: y.name,
+                        height: y.height,
                         checked: false,
                     }
                 )
