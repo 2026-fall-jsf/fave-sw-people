@@ -1,6 +1,20 @@
 <ul class="list-group">
     <li class="list-group-item list-group-item-secondary text-black-50">
         Sergey's Faves ({{selectedSwPeople().length}}/{{swPeople().length}} selected/total)
+        <button
+            class="btn btn-sm btn-primary ms-3"
+            [disabled]="selectedSwPeople().length === 0"
+            (click)="postFaves()"
+        >
+            Post {{selectedSwPeople().length}} Fave{{selectedSwPeople().length === 1 ? '' : 's'}}
+        </button>
+        <button 
+            class="btn btn-sm btn-link"
+            (click)="clearSelected()"
+            [disabled]="selectedSwPeople().length === 0"
+        >
+            Clear
+        </button>
     </li>
     @for (person of swPeople(); track person) {
         <li

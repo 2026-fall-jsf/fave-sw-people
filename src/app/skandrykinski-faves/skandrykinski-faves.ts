@@ -37,4 +37,34 @@ export class SkandrykinskiFaves implements OnInit {
             )
         )
     );
+
+    protected readonly postFaves = async () => {
+        // first post the faves to ms teams
+        await this.swPeopleSvc.postFavesToMsTeams(
+        {
+            name: "Sergey",
+            faves: this.selectedSwPeople()
+                .map(
+                    x => x.name,
+                )
+                .join(
+                    ", "
+                )
+            ,
+        });
+        // then clear after posting
+
+        this.clearSelected();
+    }
+
+    protected readonly clearSelected = () =>this.swPeople.set(
+        this.swPeople().map(
+            x => (
+                {
+                    ...x,
+                    checked: false,
+                }
+            )
+        )
+    )
 }
