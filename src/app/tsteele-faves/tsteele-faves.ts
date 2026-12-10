@@ -24,5 +24,29 @@ export class TsteeleFaves implements OnInit {
         name: x.name,
         checked: p.name === x.name ? !x.checked : x.checked,
       })),
-    );
+  );
+
+  protected readonly postFaves = async () => await this.swPeopleSvc.postFavesToMsTeams(
+    {
+      name: "Tom",
+      faves: this.selectedSwPeople()
+        .map(
+          x => x.name
+        )
+        .join(
+          ', '
+        )
+    }
+  );
+
+  protected readonly clearSelected = () => this.swPeople.set(
+    this.swPeople().map(
+      x => (
+        {
+          ...x,
+          checked: false,
+        }
+      )
+    )
+  );
 }
