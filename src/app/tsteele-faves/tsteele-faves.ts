@@ -14,6 +14,19 @@ export class TsteeleFaves implements OnInit {
 
   protected readonly selectedSwPeople = computed(() => this.swPeople().filter((x) => x.checked));
 
+  protected readonly selectedSwPeopleAvgHeight = computed(() => {
+    const selectedWithHeight = this.selectedSwPeople().filter((x) => !isNaN(x.height));
+
+    const totalOfAllSelectedHeights = selectedWithHeight.reduce(
+      (acc, x) => acc + Number(x.height),
+      0,
+    );
+
+    return this.selectedSwPeople().length > 0
+      ? (totalOfAllSelectedHeights / selectedWithHeight.length).toFixed(2)
+      : '0.00';
+  });
+
   async ngOnInit() {
     this.swPeople.set(await this.swPeopleSvc.getSwPeopleWithCheckedProperties());
   }
@@ -22,6 +35,7 @@ export class TsteeleFaves implements OnInit {
     this.swPeople.set(
       this.swPeople().map((x) => ({
         name: x.name,
+        height: x.height,
         checked: p.name === x.name ? !x.checked : x.checked,
       })),
     );
