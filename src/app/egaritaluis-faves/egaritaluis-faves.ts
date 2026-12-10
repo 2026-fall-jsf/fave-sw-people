@@ -36,4 +36,29 @@ export class EgaritaluisFaves implements OnInit {
       )
     )
   )
+
+  protected readonly postFaves = async () => {
+    // First let's post the faves to MS Teams...
+    await this.swPeopleSvc.postFavesToMsTeams({
+      name: 'Esteban',
+      faves: this.selectedSwPeople()
+        .map((x) => x.name)
+        .join(', '),
+    });
+
+    // Then, clear the selection, nobody posts the
+    // same faves twice in a row ; - )
+    this.clearSelected();
+  };
+
+  protected readonly clearSelected = () => this.swPeople.set(
+    this.swPeople().map(
+      (x) => (
+        {
+          ...x, 
+          checked: false,
+        }
+      )
+    )
+  )
 }
