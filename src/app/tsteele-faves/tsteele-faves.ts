@@ -4,7 +4,6 @@ import { SwPeopleService, SwPerson } from '../sw-people.service';
 @Component({
   imports: [],
   selector: 'app-tsteele-faves',
-  styleUrl: './tsteele-faves.css',
   templateUrl: './tsteele-faves.html',
 })
 export class TsteeleFaves implements OnInit {
@@ -14,17 +13,30 @@ export class TsteeleFaves implements OnInit {
 
   protected readonly selectedSwPeople = computed(() => this.swPeople().filter((x) => x.checked));
 
+  protected readonly selectedSwPeopleWithHeight = computed(() =>
+    this.selectedSwPeople().filter(
+      (x) =>
+        x.height !== undefined &&
+        (typeof x.height === 'number' || x.height.trim() !== '') &&
+        Number.isFinite(Number(x.height)),
+    ),
+  );
+
+  protected readonly selectedSwPeopleWithoutHeightCount = computed(
+    () => this.selectedSwPeople().length - this.selectedSwPeopleWithHeight().length,
+  );
+
   protected readonly selectedSwPeopleAvgHeight = computed(() => {
-    const selectedWithHeight = this.selectedSwPeople().filter((x) => !isNaN(x.height ?? 0));
+    const selectedWithHeight = this.selectedSwPeopleWithHeight();
 
     const totalOfAllSelectedHeights = selectedWithHeight.reduce(
       (acc, x) => acc + Number(x.height),
       0,
     );
 
-    return this.selectedSwPeople().length > 0
+    return selectedWithHeight.length > 0
       ? (totalOfAllSelectedHeights / selectedWithHeight.length).toFixed(2)
-      : '0.00';
+      : '—';
   });
 
   async ngOnInit() {
@@ -41,12 +53,21 @@ export class TsteeleFaves implements OnInit {
     );
 
   protected readonly postFaves = async () => {
+    const selected = this.selectedSwPeople();
+    const knownHeightCount = this.selectedSwPeopleWithHeight().length;
+    const unknownHeightCount = this.selectedSwPeopleWithoutHeightCount();
+    const heightSummary = `Average height: ${this.selectedSwPeopleAvgHeight()}${
+      knownHeightCount > 0 ? ' cm' : ''
+    }${
+      unknownHeightCount > 0
+        ? ` (excludes ${unknownHeightCount} fave${unknownHeightCount === 1 ? '' : 's'} with unknown height)`
+        : ''
+    }`;
+
     // First let's post the faves to MS Teams...
     await this.swPeopleSvc.postFavesToMsTeams({
       name: 'Tom',
-      faves: this.selectedSwPeople()
-        .map((x) => x.name)
-        .join(', '),
+      faves: `${selected.map((x) => x.name).join(', ')}, ${heightSummary}`,
     });
 
     // Then, clear the selection, nobody posts the

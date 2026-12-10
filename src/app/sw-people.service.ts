@@ -5,7 +5,7 @@ import { firstValueFrom, map, tap } from 'rxjs';
 
 export type SwPerson = {
   name: string;
-  height?: number;
+  height?: number | string;
   checked: boolean;
 };
 
