@@ -16,6 +16,7 @@
         <button
             class="btn btn-sm btn-link"
             (click)="clearSelected()"
+            [disabled]="selectedSwPeople().length === 0"
         >
             Clear
         </button>
