@@ -7,6 +7,7 @@ import { KdemottFaves } from './kdemott-faves/kdemott-faves';
 import { JebashelFaves } from './jebashel-faves/jebashel-faves';
 import { EgaritaluisFaves } from './egaritaluis-faves/egaritaluis-faves';
 import { SkandrykinskiFaves } from './skandrykinski-faves/skandrykinski-faves';
+import { EgondurFaves } from './egondur-faves/egondur-faves';
 
 export const routes: Routes = [
   
@@ -42,4 +43,8 @@ export const routes: Routes = [
     path: 'skandrykinski',
     component: SkandrykinskiFaves,
   },
+  {
+    path: 'egondur',
+    component: EgondurFaves,
+  }
 ];
